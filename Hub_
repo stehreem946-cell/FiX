@@ -1,4 +1,4 @@
--- // AURA HUB • V8 - PART 1/26
+-- // AURA HUB • V8 - PART 01/25
 do
 	local Players = game:GetService("Players")
 	local CoreGui = game:GetService("CoreGui")
@@ -91,7 +91,7 @@ do
 		addTextConstraint = addTextConstraint, clampRange = clampRange, onTap = onTap, isSpecialAuraOwner = isSpecialAuraOwner
 	}
 end
--- // AURA HUB • V8 - PART 2/26
+-- // AURA HUB • V8 - PART 02/25
 do
 	local Core2 = _G.AuraHubV8Core
 	local RunService = game:GetService("RunService")
@@ -153,7 +153,7 @@ do
 	Core2.setAntiLag = function(v) antiLagEnabled = not not v end
 	Core2.getOverheadEnabled = function() return overheadEnabled end
 end
--- // AURA HUB • V8 - PART 3/26
+-- // AURA HUB • V8 - PART 03/25
 do
 	local StUserInput = game:GetService("UserInputService")
 	local touchUfoCam = {
@@ -203,7 +203,7 @@ do
 	end)
 	_G.AuraHubV8_TouchCam = { cam = touchUfoCam, reset = resetTouchUfoGestures }
 end
--- // AURA HUB • V8 - PART 4/26
+-- // AURA HUB • V8 - PART 04/25
 do
 	local SPlayers = game:GetService("Players")
 	local SWorkspace = game:GetService("Workspace")
@@ -211,7 +211,7 @@ do
 	local auraState = { enabled = false, orbitalSpeed = 5, heartbeat = 5, auraSize = 5, distance = 5, positionMode = "BACKWARD", crownEnabled = false, crownSpeed = 5, crownSize = 6, crownHeight = 5 }
 	local ufoState = { enabled = false, speed = 5, size = 6, height = 5, spinAroundHead = false, railgunEnabled = false, autoShoot = false, clickShoot = false, blasterEnabled = false, blasterAutoShoot = false, blasterClickShoot = false }
 	local flySavedWalkSpeed, flySavedJumpPower, flySavedJumpHeight = nil, nil, nil
-	_G.AuraHubV8_FlyActive, _G.AuraHubV8_FlyPos, _G.AuraHubV8_FlyRootCF, _G.AuraHubV8_ClickAimPos, _G.AuraHubV8_ClickAimExp = false, nil, nil, nil, 0
+	_G.AuraHubV8_FlyActive, _G.AuraHubV8_FlyPos, _G.AuraHubV8_FlyRootCF, _G.AuraHubV8_FlyVel, _G.AuraHubV8_ClickAimPos, _G.AuraHubV8_ClickAimExp = false, nil, nil, Vector3.zero, nil, 0
 	local function restoreCharacterMovement(hum)
 		if not hum then return end
 		pcall(function() hum.WalkSpeed = (flySavedWalkSpeed ~= nil) and flySavedWalkSpeed or 16 end)
@@ -227,7 +227,7 @@ do
 		pcall(function() hum.WalkSpeed = 0 end)
 	end
 	local function stopUfoFly()
-		_G.AuraHubV8_FlyActive, _G.AuraHubV8_FlyPos, _G.AuraHubV8_FlyRootCF, _G.AuraHubV8_ClickAimPos = false, nil, nil, nil
+		_G.AuraHubV8_FlyActive, _G.AuraHubV8_FlyPos, _G.AuraHubV8_FlyRootCF, _G.AuraHubV8_FlyVel, _G.AuraHubV8_ClickAimPos = false, nil, nil, Vector3.zero, nil
 		if _G.AuraHubV8_TouchCam then _G.AuraHubV8_TouchCam.reset() end
 		if _G.AuraHubV8_ScopeGui then _G.AuraHubV8_ScopeGui.Enabled = false end
 		local cam = SWorkspace.CurrentCamera
@@ -239,7 +239,7 @@ do
 	end
 	_G.AuraHubV8_States = { auraState = auraState, ufoState = ufoState, lockCharacterForFly = lockCharacterForFly, stopUfoFly = stopUfoFly }
 end
--- // AURA HUB • V8 - PART 5/26
+-- // AURA HUB • V8 - PART 05/25
 do
 	local RWorkspace = game:GetService("Workspace")
 	local function freshFolder(name)
@@ -261,7 +261,7 @@ do
 	end
 	_G.AuraHubV8_RigUtils = { freshFolder = freshFolder, makeAuraPart = makeAuraPart, destroyAuraRig = destroyAuraRig, destroyCrownRig = destroyCrownRig, getFolders = function() return auraFolder, crownFolder, ufoFolder end, setFolders = function(a, c, u) auraFolder, crownFolder, ufoFolder = a, c, u end }
 end
--- // AURA HUB • V8 - PART 6/26
+-- // AURA HUB • V8 - PART 06/25
 do
 	local Core6 = _G.AuraHubV8Core local St6 = _G.AuraHubV8_States local Ru6 = _G.AuraHubV8_RigUtils
 	local Run6 = game:GetService("RunService") local lp6 = game:GetService("Players").LocalPlayer
@@ -301,7 +301,7 @@ do
 	end
 	Ru6.buildPulsarRig = buildPulsarRig
 end
--- // AURA HUB • V8 - PART 7/26
+-- // AURA HUB • V8 - PART 07/25
 do
 	local Core7 = _G.AuraHubV8Core local St7 = _G.AuraHubV8_States local Ru7 = _G.AuraHubV8_RigUtils
 	local Run7 = game:GetService("RunService") local lp7 = game:GetService("Players").LocalPlayer
@@ -341,7 +341,7 @@ do
 	end
 	Ru7.buildCrownRig = buildCrownRig
 end
--- // AURA HUB • V8 - PART 8/26
+-- // AURA HUB • V8 - PART 08/25
 do
 	local Ru8 = _G.AuraHubV8_RigUtils
 	local Tween8 = game:GetService("TweenService") local Ws8 = game:GetService("Workspace") local Deb8 = game:GetService("Debris")
@@ -376,7 +376,7 @@ do
 	end
 	Ru8.spawnPerfectCircleBlast = spawnPerfectCircleBlast
 end
--- // AURA HUB • V8 - PART 9/26
+-- // AURA HUB • V8 - PART 09/25
 do
 	local Core9 = _G.AuraHubV8Core local St9 = _G.AuraHubV8_States local Ru9 = _G.AuraHubV8_RigUtils
 	local lp9 = game:GetService("Players").LocalPlayer
@@ -396,7 +396,7 @@ do
 		local m = Instance.new("Model") m.Name = "AuraHub_Detailed_UFO_Aura" m.Parent = ufoFolder
 		local hullDark, hullSteel, hullTrim = Color3.fromRGB(28, 34, 44), Color3.fromRGB(185, 200, 218), Color3.fromRGB(115, 130, 148)
 		local cyanGlow, turquoiseCore, beamCyan = Color3.fromRGB(65, 225, 255), Color3.fromRGB(55, 205, 215), Color3.fromRGB(110, 235, 255)
-		local arcGlow, railBlue, railBrightBlue = Color3.fromRGB(235, 255, 130), Color3.fromRGB(45, 145, 255), Color3.fromRGB(130, 215, 255)
+		local arcGlow, railBlue, railBrightBlue = Color3.fromRGB(235, 255, 130), Color3.fromRGB(0, 155, 255), Color3.fromRGB(95, 220, 255)
 		local saucerMidDisc = Ru9.makeAuraPart("UfoMidDisc", Enum.PartType.Cylinder, Vector3.new(0.18, 2.75, 2.75), hullSteel, Enum.Material.Metal, 0, m, 0.65)
 		local saucerTopPlate = Ru9.makeAuraPart("UfoTopPlate", Enum.PartType.Cylinder, Vector3.new(0.12, 2.05, 2.05), hullTrim, Enum.Material.Metal, 0, m, 0.7)
 		local saucerBotPlate = Ru9.makeAuraPart("UfoBotPlate", Enum.PartType.Cylinder, Vector3.new(0.14, 1.65, 1.65), hullDark, Enum.Material.Metal, 0, m, 0.55)
@@ -430,15 +430,15 @@ do
 		local blasterCoreRail = Ru9.makeAuraPart("RailBlasterCoreRail", Enum.PartType.Block, Vector3.new(0.18, 0.18, 1.62), railBrightBlue, Enum.Material.Neon, 0.04, m, 0)
 		local blasterMuzzleRing = Ru9.makeAuraPart("RailBlasterMuzzleRing", Enum.PartType.Cylinder, Vector3.new(0.12, 0.66, 0.66), cyanGlow, Enum.Material.Neon, 0.08, m, 0.15)
 		blasterChargePart = Ru9.makeAuraPart("RailBlasterChargeOrb", Enum.PartType.Ball, Vector3.new(0.5, 0.5, 0.5), Color3.fromRGB(145, 235, 255), Enum.Material.Neon, 1, m, 0)
-		blasterBeamInner = Ru9.makeAuraPart("RailBlasterGiantBeamCoreWhite", Enum.PartType.Cylinder, Vector3.new(1, 0.68, 0.68), Color3.fromRGB(225, 252, 255), Enum.Material.Neon, 1, m, 0)
-		blasterBeamPart = Ru9.makeAuraPart("RailBlasterGiantBeamCore", Enum.PartType.Cylinder, Vector3.new(1, 1.45, 1.45), Color3.fromRGB(80, 205, 255), Enum.Material.Neon, 1, m, 0)
-		blasterBeamOuter = Ru9.makeAuraPart("RailBlasterGiantBeamOuter", Enum.PartType.Cylinder, Vector3.new(1, 2.55, 2.55), Color3.fromRGB(25, 125, 255), Enum.Material.Neon, 1, m, 0)
-		blasterBeamImpact = Ru9.makeAuraPart("RailBlasterBeamImpactOrb", Enum.PartType.Ball, Vector3.new(2.8, 2.8, 2.8), Color3.fromRGB(120, 225, 255), Enum.Material.Neon, 1, m, 0)
+		blasterBeamInner = Ru9.makeAuraPart("RailBlasterGiantBeamCoreWhite", Enum.PartType.Cylinder, Vector3.new(1, 0.76, 0.76), Color3.fromRGB(220, 252, 255), Enum.Material.Neon, 1, m, 0)
+		blasterBeamPart = Ru9.makeAuraPart("RailBlasterGiantBeamCore", Enum.PartType.Cylinder, Vector3.new(1, 1.55, 1.55), Color3.fromRGB(0, 175, 255), Enum.Material.Neon, 1, m, 0)
+		blasterBeamOuter = Ru9.makeAuraPart("RailBlasterGiantBeamOuter", Enum.PartType.Cylinder, Vector3.new(1, 2.75, 2.75), Color3.fromRGB(10, 105, 255), Enum.Material.Neon, 1, m, 0)
+		blasterBeamImpact = Ru9.makeAuraPart("RailBlasterBeamImpactOrb", Enum.PartType.Ball, Vector3.new(3.0, 3.0, 3.0), Color3.fromRGB(90, 220, 255), Enum.Material.Neon, 1, m, 0)
 		_G.AuraHubV8_UfoData = { model = m, hullDark = hullDark, hullSteel = hullSteel, cyanGlow = cyanGlow, turquoiseCore = turquoiseCore, beamCyan = beamCyan, arcGlow = arcGlow, railBlue = railBlue, railBrightBlue = railBrightBlue, saucerMidDisc = saucerMidDisc, saucerTopPlate = saucerTopPlate, saucerBotPlate = saucerBotPlate, topDarkRing = topDarkRing, topCyanDome = topCyanDome, canopyGlass = canopyGlass, canopyCollar = canopyCollar, emitterCore = emitterCore, topAntennaSpire = topAntennaSpire, railMountBase = railMountBase, railRearCap = railRearCap, railLeftBar = railLeftBar, railRightBar = railRightBar, railCoreRod = railCoreRod, railFinL = railFinL, railFinR = railFinR, railTopShroud = railTopShroud, railConduitL = railConduitL, railConduitR = railConduitR, railMuzzleGlow = railMuzzleGlow, railMuzzleFlash = railMuzzleFlash, railGunLight = railGunLight, blasterHull = blasterHull, blasterBreech = blasterBreech, blasterStrutL = blasterStrutL, blasterStrutR = blasterStrutR, blasterShroud = blasterShroud, blasterBarrelL = blasterBarrelL, blasterBarrelR = blasterBarrelR, blasterCoreRail = blasterCoreRail, blasterMuzzleRing = blasterMuzzleRing, blasterChargePart = blasterChargePart, blasterBeamInner = blasterBeamInner, blasterBeamPart = blasterBeamPart, blasterBeamOuter = blasterBeamOuter, blasterBeamImpact = blasterBeamImpact, railgunSlugs = railgunSlugs, blasterBalls = blasterBalls, getBeamClock = function() return blasterLastShotClock, blasterBeamUntilClock end, setBeamClock = function(a, b) blasterLastShotClock, blasterBeamUntilClock = a, b end }
 	end
 	Ru9.buildDetailedUfoRig = buildDetailedUfoRig
 end
--- // AURA HUB • V8 - PART 10/26
+-- // AURA HUB • V8 - PART 10/25
 do
 	local Core10 = _G.AuraHubV8Core local St10 = _G.AuraHubV8_States local Ru10 = _G.AuraHubV8_RigUtils
 	local lp10 = game:GetService("Players").LocalPlayer local Ws10 = game:GetService("Workspace")
@@ -494,8 +494,9 @@ do
 		local d = _G.AuraHubV8_UfoData if not d or not d.model or not d.model.Parent then return end
 		if Core10.getAntiLag() or not St10.ufoState.enabled or not St10.ufoState.blasterEnabled then return end
 		local ctx = getBlasterAimContext(targetWorldPos, nil, nil) if not ctx then return end
-		local lastS = d.getBeamClock() local now = os.clock() if (now - lastS) < 0.16 then return end
-		d.setBeamClock(now, (shotType == "BEAM") and (now + 0.55) or select(2, d.getBeamClock()))
+		local lastS = d.getBeamClock() local now = os.clock() if (now - lastS) < 0.12 then return end
+		local beamEnd = (shotType == "BEAM") and (now + 0.75) or math.max(now + 0.35, select(2, d.getBeamClock()))
+		d.setBeamClock(now, beamEnd)
 		currentBlasterPivot = ctx.blasterPivot
 		if shotType == "BEAM" then return end
 		if d.blasterChargePart and d.blasterChargePart.Parent then
@@ -505,9 +506,9 @@ do
 				if d.blasterChargePart and d.blasterChargePart.Parent then d.blasterChargePart.Transparency = 1 end
 				if #d.blasterBalls < 16 then
 					local pm = (d.model and d.model.Parent) and d.model or Ws10
-					local bigBall = Ru10.makeAuraPart("RailBlasterBigBlueBall", Enum.PartType.Ball, Vector3.new(1.65 * ctx.sc, 1.65 * ctx.sc, 1.65 * ctx.sc), Color3.fromRGB(65, 195, 255), Enum.Material.Neon, 0.12, pm, 0.15)
-					local ballCore = Ru10.makeAuraPart("RailBlasterBallCore", Enum.PartType.Ball, Vector3.new(0.88 * ctx.sc, 0.88 * ctx.sc, 0.88 * ctx.sc), Color3.fromRGB(220, 250, 255), Enum.Material.Neon, 0.04, pm, 0)
-					local ballRing = Ru10.makeAuraPart("RailBlasterBallRing", Enum.PartType.Cylinder, Vector3.new(0.14 * ctx.sc, 2.25 * ctx.sc, 2.25 * ctx.sc), Color3.fromRGB(130, 235, 255), Enum.Material.Neon, 0.18, pm, 0)
+					local bigBall = Ru10.makeAuraPart("RailBlasterBigBlueBall", Enum.PartType.Ball, Vector3.new(1.65 * ctx.sc, 1.65 * ctx.sc, 1.65 * ctx.sc), Color3.fromRGB(0, 175, 255), Enum.Material.Neon, 0.12, pm, 0.15)
+					local ballCore = Ru10.makeAuraPart("RailBlasterBallCore", Enum.PartType.Ball, Vector3.new(0.88 * ctx.sc, 0.88 * ctx.sc, 0.88 * ctx.sc), Color3.fromRGB(220, 252, 255), Enum.Material.Neon, 0.04, pm, 0)
+					local ballRing = Ru10.makeAuraPart("RailBlasterBallRing", Enum.PartType.Cylinder, Vector3.new(0.14 * ctx.sc, 2.25 * ctx.sc, 2.25 * ctx.sc), Color3.fromRGB(90, 220, 255), Enum.Material.Neon, 0.18, pm, 0)
 					bigBall.CFrame = CFrame.new(ctx.muzzlePos) ballCore.CFrame = CFrame.new(ctx.muzzlePos) ballRing.CFrame = CFrame.new(ctx.muzzlePos)
 					table.insert(d.blasterBalls, { part = bigBall, core = ballCore, ring = ballRing, pos = ctx.muzzlePos, dir = ctx.dir, life = 0, maxLife = 1.9, sc = ctx.sc })
 				end
@@ -516,7 +517,7 @@ do
 	end
 	_G.AuraHubV8_Weapons = { triggerRailgunShot = triggerRailgunShot, getBlasterAimContext = getBlasterAimContext, triggerRailBlasterShot = triggerRailBlasterShot, getCurrentBlasterPivot = function() return currentBlasterPivot end, setCurrentBlasterPivot = function(p) currentBlasterPivot = p end }
 end
--- // AURA HUB • V8 - PART 11/26
+-- // AURA HUB • V8 - PART 11/25
 do
 	local Core11 = _G.AuraHubV8Core local St11 = _G.AuraHubV8_States local Ru11 = _G.AuraHubV8_RigUtils local Wp11 = _G.AuraHubV8_Weapons
 	local Run11 = game:GetService("RunService") local Ws11 = game:GetService("Workspace") local lp11 = game:GetService("Players").LocalPlayer
@@ -540,7 +541,7 @@ do
 	end
 	_G.AuraHubV8_UfoLoopParts = { init = initUfoDetailArrays, Core = Core11, St = St11, Ru = Ru11, Wp = Wp11, Run = Run11, Ws = Ws11, lp = lp11 }
 end
--- // AURA HUB • V8 - PART 12/26
+-- // AURA HUB • V8 - PART 12/25
 do
 	local U12 = _G.AuraHubV8_UfoLoopParts local St12, Wp12, Ws12 = U12.St, U12.Wp, U12.Ws
 	local function startUfoHullStep(d, parts, t, sc, hOff, spinAng, headPivot, anchorCF, dt, currentGunPivot)
@@ -581,20 +582,31 @@ do
 			local bPulse = 0.88 + 0.22 * math.sin(t * 12) local ufoUnderside = anchorCF.Position + Vector3.new(0, -0.14 * sc, 0) local strutMid = (ufoUnderside + bCtx.mountPos + Vector3.new(0, 0.16 * sc, 0)) * 0.5 local strutLen = math.max(0.18, (ufoUnderside - (bCtx.mountPos + Vector3.new(0, 0.16 * sc, 0))).Magnitude)
 			d.blasterHull.Size = Vector3.new(0.68 * sc, 0.34 * sc, 1.38 * sc) d.blasterHull.CFrame = bp * CFrame.new(0, 0, 0.15 * sc) d.blasterBreech.Size = Vector3.new(0.46 * sc, 0.24 * sc, 0.44 * sc) d.blasterBreech.CFrame = bp * CFrame.new(0, 0.16 * sc, 0.26 * sc) d.blasterStrutL.Size = Vector3.new(0.12 * sc, strutLen, 0.22 * sc) d.blasterStrutL.CFrame = CFrame.new(strutMid + bp.RightVector * (-0.24 * sc)) * smoothRot d.blasterStrutR.Size = Vector3.new(0.12 * sc, strutLen, 0.22 * sc) d.blasterStrutR.CFrame = CFrame.new(strutMid + bp.RightVector * (0.24 * sc)) * smoothRot d.blasterShroud.Size = Vector3.new(0.56 * sc, 0.10 * sc, 0.92 * sc) d.blasterShroud.CFrame = bp * CFrame.new(0, 0.20 * sc, -0.45 * sc) d.blasterBarrelL.Size = Vector3.new(1.72 * sc, 0.18 * sc, 0.18 * sc) d.blasterBarrelL.CFrame = bp * CFrame.new(-0.26 * sc, 0.04 * sc, -0.58 * sc) * CFrame.Angles(0, math.rad(90), 0) d.blasterBarrelR.Size = Vector3.new(1.72 * sc, 0.18 * sc, 0.18 * sc) d.blasterBarrelR.CFrame = bp * CFrame.new(0.26 * sc, 0.04 * sc, -0.58 * sc) * CFrame.Angles(0, math.rad(90), 0) d.blasterCoreRail.Size = Vector3.new(0.18 * sc * bPulse, 0.18 * sc * bPulse, 1.62 * sc) d.blasterCoreRail.CFrame = bp * CFrame.new(0, 0.04 * sc, -0.56 * sc) d.blasterMuzzleRing.Size = Vector3.new(0.12 * sc, 0.66 * sc * bPulse, 0.66 * sc * bPulse) d.blasterMuzzleRing.CFrame = bp * CFrame.new(0, 0.04 * sc, -1.36 * sc) * CFrame.Angles(0, 0, math.rad(90))
 			for _, bItem in ipairs(parts.blasterCoils) do local cWave = 0.85 + 0.25 * math.sin(t * 14 - bItem.idx * 0.85) bItem.part.Transparency = 0.1 bItem.part.Size = Vector3.new(0.62 * sc * cWave, 0.28 * sc * cWave, 0.08 * sc) bItem.part.CFrame = bp * CFrame.new(0, 0.04 * sc, (-0.06 - (bItem.idx - 1) * 0.21) * sc) end
-			if St12.ufoState.blasterAutoShoot and (t - lastS) >= 0.22 then Wp12.triggerRailBlasterShot("BEAM", scopeAimPos) end
+			if St12.ufoState.blasterAutoShoot then
+				if (t - lastS) >= 0.16 then
+					Wp12.triggerRailBlasterShot("BEAM", scopeAimPos)
+					lastS, beamUntil = d.getBeamClock()
+				end
+				beamUntil = math.max(beamUntil, t + 0.35)
+			end
 			if os.clock() < beamUntil and d.blasterBeamPart and d.blasterBeamOuter then
-				local beamLen = math.clamp(bCtx.aimDist, 28, 160) local beamMid = bCtx.muzzlePos + bCtx.dir * (beamLen * 0.5) local beamCF = CFrame.lookAt(beamMid, beamMid + bCtx.dir) * CFrame.Angles(0, math.rad(90), 0) local thPulse = 0.92 + 0.28 * math.sin(t * 28)
-				if d.blasterBeamInner then d.blasterBeamInner.Size = Vector3.new(beamLen, 0.68 * sc * thPulse, 0.68 * sc * thPulse) d.blasterBeamInner.CFrame = beamCF d.blasterBeamInner.Transparency = 0.02 end
-				d.blasterBeamPart.Size = Vector3.new(beamLen, 1.48 * sc * thPulse, 1.48 * sc * thPulse) d.blasterBeamPart.CFrame = beamCF d.blasterBeamPart.Transparency = 0.08
-				d.blasterBeamOuter.Size = Vector3.new(beamLen, 2.55 * sc * thPulse, 2.55 * sc * thPulse) d.blasterBeamOuter.CFrame = beamCF d.blasterBeamOuter.Transparency = 0.40
-				if d.blasterBeamImpact then local iPulse = 0.85 + 0.35 * math.sin(t * 32) d.blasterBeamImpact.Size = Vector3.new(2.8 * sc * iPulse, 2.8 * sc * iPulse, 2.8 * sc * iPulse) d.blasterBeamImpact.CFrame = CFrame.new(bCtx.muzzlePos + bCtx.dir * beamLen) d.blasterBeamImpact.Transparency = 0.18 end
+				local beamDir = (bCtx.dir.Magnitude > 0.01) and bCtx.dir.Unit or bp.LookVector.Unit
+				local beamStart = (bp * CFrame.new(0, 0.04 * sc, -1.48 * sc)).Position
+				local beamLen = math.clamp(bCtx.aimDist, 45, 180)
+				local beamMid = beamStart + beamDir * (beamLen * 0.5)
+				local beamCF = CFrame.lookAt(beamMid, beamMid + beamDir) * CFrame.Angles(0, math.rad(90), 0)
+				local thPulse = 0.94 + 0.24 * math.sin(t * 28)
+				if d.blasterBeamInner then d.blasterBeamInner.Color = Color3.fromRGB(220, 252, 255) d.blasterBeamInner.Size = Vector3.new(beamLen, 0.78 * sc * thPulse, 0.78 * sc * thPulse) d.blasterBeamInner.CFrame = beamCF d.blasterBeamInner.Transparency = 0.02 end
+				d.blasterBeamPart.Color = Color3.fromRGB(0, 175, 255) d.blasterBeamPart.Size = Vector3.new(beamLen, 1.62 * sc * thPulse, 1.62 * sc * thPulse) d.blasterBeamPart.CFrame = beamCF d.blasterBeamPart.Transparency = 0.06
+				d.blasterBeamOuter.Color = Color3.fromRGB(10, 105, 255) d.blasterBeamOuter.Size = Vector3.new(beamLen, 2.85 * sc * thPulse, 2.85 * sc * thPulse) d.blasterBeamOuter.CFrame = beamCF d.blasterBeamOuter.Transparency = 0.32
+				if d.blasterBeamImpact then local iPulse = 0.88 + 0.30 * math.sin(t * 32) d.blasterBeamImpact.Color = Color3.fromRGB(90, 220, 255) d.blasterBeamImpact.Size = Vector3.new(3.1 * sc * iPulse, 3.1 * sc * iPulse, 3.1 * sc * iPulse) d.blasterBeamImpact.CFrame = CFrame.new(beamStart + beamDir * beamLen) d.blasterBeamImpact.Transparency = 0.14 end
 			else for _, p in ipairs({ d.blasterBeamInner, d.blasterBeamPart, d.blasterBeamOuter, d.blasterBeamImpact }) do if p then p.Transparency = 1 end end end
 		end
 		return ufoCF, currentGunPivot
 	end
 	_G.AuraHubV8_UfoHullStep = startUfoHullStep
 end
--- // AURA HUB • V8 - PART 13/26
+-- // AURA HUB • V8 - PART 13/25
 do
 	local U13 = _G.AuraHubV8_UfoLoopParts local Core13, St13, Ru13, Run13, Ws13, lp13 = U13.Core, U13.St, U13.Ru, U13.Run, U13.Ws, U13.lp
 	local hullStep13 = _G.AuraHubV8_UfoHullStep
@@ -603,7 +615,7 @@ do
 		local m = d.model local parts = U13.init(m, d) local currentGunPivot = nil
 		local conn = Run13.RenderStepped:Connect(function(dt)
 			if Core13.getAntiLag() or not St13.ufoState.enabled or not lp13.Character then Ru13.destroyUfoRig() return end
-			local t = os.clock()
+			local t = os.clock() local stepDt = math.clamp(dt or 0.016, 0.001, 0.05)
 			if _G.AuraHubV8_PreviewActive and not Core13.isSpecialAuraOwner() and t >= _G.AuraHubV8_PreviewEndsAt then if _G.AuraHubV8_StopPreview then _G.AuraHubV8_StopPreview() end return end
 			local head = lp13.Character:FindFirstChild("Head") or lp13.Character:FindFirstChild("HumanoidRootPart") if not head then return end
 			local rootPart, hum = lp13.Character:FindFirstChild("HumanoidRootPart"), lp13.Character:FindFirstChildOfClass("Humanoid")
@@ -619,21 +631,32 @@ do
 				if not _G.AuraHubV8_FlyPos then _G.AuraHubV8_FlyPos = headPivot.Position + Vector3.new(0, hOff + 1.5, 0) end
 				local tc = _G.AuraHubV8_TouchCam and _G.AuraHubV8_TouchCam.cam or { yaw = 0, pitch = 0.28, distance = 18 }
 				local cp, sp = math.cos(tc.pitch), math.sin(tc.pitch) local sy, cy = math.sin(tc.yaw), math.cos(tc.yaw)
-				local orbitOffset = Vector3.new(sy * cp, sp, cy * cp) * tc.distance local desiredCamPos = _G.AuraHubV8_FlyPos + orbitOffset
-				local moveDir = (hum and hum.MoveDirection.Magnitude > 0.05) and hum.MoveDirection.Unit or Vector3.zero
-				if moveDir.Magnitude > 0 then
-					local lookDir = (_G.AuraHubV8_FlyPos - desiredCamPos) local lookFlat = Vector3.new(lookDir.X, 0, lookDir.Z)
-					if lookFlat.Magnitude > 0.001 then lookFlat = lookFlat.Unit local rightFlat = Vector3.new(-lookFlat.Z, 0, lookFlat.X).Unit local fAmt, rAmt = moveDir:Dot(lookFlat), moveDir:Dot(rightFlat) local flyDir = lookFlat * fAmt + rightFlat * rAmt + Vector3.new(0, fAmt * lookDir.Unit.Y * 0.9, 0) if flyDir.Magnitude > 0.001 then flyDir = flyDir.Unit end _G.AuraHubV8_FlyPos += flyDir * ((28 + St13.ufoState.speed * 5.5) * (dt or 0.016)) desiredCamPos = _G.AuraHubV8_FlyPos + orbitOffset end
+				local orbitOffset = Vector3.new(sy * cp, sp, cy * cp) * tc.distance
+				local camRefPos = _G.AuraHubV8_FlyPos + orbitOffset
+				local rawMove = (hum and hum.MoveDirection) or Vector3.zero
+				local targetVel = Vector3.zero
+				if rawMove.Magnitude > 0.03 then
+					local lookDir = (_G.AuraHubV8_FlyPos - camRefPos) local lookFlat = Vector3.new(lookDir.X, 0, lookDir.Z)
+					if lookFlat.Magnitude > 0.001 then
+						lookFlat = lookFlat.Unit
+						local rightFlat = Vector3.new(-lookFlat.Z, 0, lookFlat.X).Unit
+						local fAmt, rAmt = rawMove:Dot(lookFlat), rawMove:Dot(rightFlat)
+						local flyDir = lookFlat * fAmt + rightFlat * rAmt + Vector3.new(0, fAmt * lookDir.Unit.Y * 0.85, 0)
+						if flyDir.Magnitude > 0.001 then flyDir = flyDir.Unit * math.clamp(rawMove.Magnitude, 0, 1) end
+						targetVel = flyDir * (28 + St13.ufoState.speed * 5.5)
+					end
 				end
+				_G.AuraHubV8_FlyVel = (_G.AuraHubV8_FlyVel or Vector3.zero):Lerp(targetVel, math.clamp(stepDt * 15, 0.14, 0.9))
+				if _G.AuraHubV8_FlyVel.Magnitude > 0.01 then _G.AuraHubV8_FlyPos += _G.AuraHubV8_FlyVel * stepDt end
+				local desiredCamPos = _G.AuraHubV8_FlyPos + orbitOffset
 				anchorCF = CFrame.new(_G.AuraHubV8_FlyPos)
-				if cam then cam.CameraType = Enum.CameraType.Scriptable cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(desiredCamPos, _G.AuraHubV8_FlyPos), math.clamp((dt or 0.016) * 14, 0.08, 0.95)) end
+				if cam then cam.CameraType = Enum.CameraType.Scriptable cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(desiredCamPos, _G.AuraHubV8_FlyPos), math.clamp(stepDt * 18, 0.15, 0.95)) end
 			elseif St13.ufoState.spinAroundHead then local oAng = t * (1.8 + St13.ufoState.speed * 0.35) local oRad = (2.15 + (St13.ufoState.size - 2) * 0.08) * math.clamp(sc * 0.72, 0.95, 1.85) anchorCF = CFrame.new(headPivot.Position + Vector3.new(math.cos(oAng) * oRad, hOff * 0.72, math.sin(oAng) * oRad))
 			else anchorCF = headPivot * CFrame.new(0, hOff, 0) end
-			local ufoCF, nextGun = hullStep13(d, parts, t, sc, hOff, spinAng, headPivot, anchorCF, dt, currentGunPivot)
+			local ufoCF, nextGun = hullStep13(d, parts, t, sc, hOff, spinAng, headPivot, anchorCF, stepDt, currentGunPivot)
 			currentGunPivot = nextGun
-			local stepDt = math.clamp(dt or 0.016, 0.005, 0.05)
 			for i = #d.railgunSlugs, 1, -1 do local b = d.railgunSlugs[i] b.life += stepDt if b.life >= b.maxLife or not b.part or not b.part.Parent then Ru13.spawnPerfectCircleBlast(b.pos, Vector3.new(0, 1, 0), 0.55) if b.folder then pcall(function() b.folder:Destroy() end) end table.remove(d.railgunSlugs, i) else local stepDist = 92 * stepDt local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude params.FilterDescendantsInstances = { lp13.Character, m, b.folder } local hit = Ws13:Raycast(b.pos, b.dir * (stepDist + 0.8), params) if hit then Ru13.spawnPerfectCircleBlast(hit.Position, hit.Normal, 0.65) if b.folder then pcall(function() b.folder:Destroy() end) end table.remove(d.railgunSlugs, i) else b.pos += b.dir * stepDist b.part.CFrame = CFrame.lookAt(b.pos, b.pos + b.dir) if b.ring and b.ring.Parent then b.ring.CFrame = CFrame.lookAt(b.pos - b.dir * 0.6, b.pos + b.dir) * CFrame.Angles(0, math.rad(90), math.rad(t * 540 + i * 60)) end end end end
-			for i = #d.blasterBalls, 1, -1 do local bb = d.blasterBalls[i] bb.life += stepDt if bb.life >= bb.maxLife or not bb.part or not bb.part.Parent then Ru13.spawnPerfectCircleBlast(bb.pos, Vector3.new(0, 1, 0), 1.0) for _, p in ipairs({ bb.part, bb.core, bb.ring }) do if p then pcall(function() p:Destroy() end) end end table.remove(d.blasterBalls, i) else local stepDist = 68 * stepDt local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude params.FilterDescendantsInstances = { lp13.Character, m, bb.part, bb.core, bb.ring } local hit = Ws13:Raycast(bb.pos, bb.dir * (stepDist + 0.6), params) if hit then Ru13.spawnPerfectCircleBlast(hit.Position, hit.Normal, 1.0) for _, p in ipairs({ bb.part, bb.core, bb.ring }) do if p then pcall(function() p:Destroy() end) end end table.remove(d.blasterBalls, i) else bb.pos += bb.dir * stepDist local pWave = 0.92 + 0.22 * math.sin(t * 20 + i) bb.part.Size = Vector3.new(1.65 * bb.sc * pWave, 1.65 * bb.sc * pWave, 1.65 * bb.sc * pWave) bb.part.CFrame = CFrame.new(bb.pos) if bb.core then bb.core.Size = Vector3.new(0.88 * bb.sc * pWave, 0.88 * bb.sc * pWave, 0.88 * bb.sc * pWave) bb.core.CFrame = CFrame.new(bb.pos) end if bb.ring then bb.ring.Size = Vector3.new(0.14 * bb.sc, 2.25 * bb.sc * pWave, 2.25 * bb.sc * pWave) bb.ring.CFrame = CFrame.lookAt(bb.pos, bb.pos + bb.dir) * CFrame.Angles(0, math.rad(90), math.rad(t * 360 + i * 45)) end end end end
+			for i = #d.blasterBalls, 1, -1 do local bb = d.blasterBalls[i] bb.life += stepDt if bb.life >= bb.maxLife or not bb.part or not bb.part.Parent then Ru13.spawnPerfectCircleBlast(bb.pos, Vector3.new(0, 1, 0), 1.0) for _, p in ipairs({ bb.part, bb.core, bb.ring }) do if p then pcall(function() p:Destroy() end) end end table.remove(d.blasterBalls, i) else local stepDist = 68 * stepDt local params = RaycastParams.new() params.FilterType = Enum.RaycastFilterType.Exclude params.FilterDescendantsInstances = { lp13.Character, m, bb.part, bb.core, bb.ring } local hit = Ws13:Raycast(bb.pos, bb.dir * (stepDist + 0.6), params) if hit then Ru13.spawnPerfectCircleBlast(hit.Position, hit.Normal, 1.0) for _, p in ipairs({ bb.part, bb.core, bb.ring }) do if p then pcall(function() p:Destroy() end) end end table.remove(d.blasterBalls, i) else bb.pos += b.dir * stepDist local pWave = 0.92 + 0.22 * math.sin(t * 20 + i) bb.part.Size = Vector3.new(1.65 * bb.sc * pWave, 1.65 * bb.sc * pWave, 1.65 * bb.sc * pWave) bb.part.CFrame = CFrame.new(bb.pos) if bb.core then bb.core.Size = Vector3.new(0.88 * bb.sc * pWave, 0.88 * bb.sc * pWave, 0.88 * bb.sc * pWave) bb.core.CFrame = CFrame.new(bb.pos) end if bb.ring then bb.ring.Size = Vector3.new(0.14 * bb.sc, 2.25 * bb.sc * pWave, 2.25 * bb.sc * pWave) bb.ring.CFrame = CFrame.lookAt(bb.pos, bb.pos + bb.dir) * CFrame.Angles(0, math.rad(90), math.rad(t * 360 + i * 45)) end end end end
 			for _, tp in ipairs(parts.thrusterPods) do tp.part.Size = Vector3.new(0.28 * sc, 0.14 * sc, 0.20 * sc) tp.part.CFrame = CFrame.new(ufoCF:PointToWorldSpace(Vector3.new(math.cos(tp.ang) * (1.55 * sc), -0.02 * sc, math.sin(tp.ang) * (1.55 * sc)))) * CFrame.Angles(0, -tp.ang, 0) end
 			for _, py in ipairs(parts.shieldPylons) do py.part.Size = Vector3.new(0.14 * sc, 0.28 * sc, 0.14 * sc) py.part.CFrame = CFrame.new(ufoCF:PointToWorldSpace(Vector3.new(math.cos(py.ang) * (1.24 * sc), 0.16 * sc, math.sin(py.ang) * (1.24 * sc)))) * CFrame.Angles(0, -py.ang, math.rad(14)) end
 			for _, lv in ipairs(parts.lowerVents) do lv.part.Size = Vector3.new(0.16 * sc, 0.07 * sc, 0.12 * sc) lv.part.CFrame = CFrame.new(ufoCF:PointToWorldSpace(Vector3.new(math.cos(lv.ang) * (0.95 * sc), -0.18 * sc, math.sin(lv.ang) * (0.95 * sc)))) * CFrame.Angles(0, -lv.ang, 0) end
@@ -652,7 +675,7 @@ do
 	local origBuild13 = Ru13.buildDetailedUfoRig
 	Ru13.buildDetailedUfoRig = function() origBuild13() startUfoLoop() end
 end
--- // AURA HUB • V8 - PART 14/26
+-- // AURA HUB • V8 - PART 14/25
 do
 	local Core14 = _G.AuraHubV8Core
 	local loadGui = Core14.make("ScreenGui", { Name = "AuraHubLoading", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 1000002, Enabled = true }, Core14.parentGui)
@@ -667,7 +690,7 @@ do
 	for spIdx = 1, 20 do local sp = Core14.make("Frame", { Size = UDim2.fromOffset(4, 4), Position = UDim2.fromScale(math.random(5, 95) / 100, math.random(10, 90) / 100), BackgroundColor3 = (spIdx % 3 == 0) and Color3.fromRGB(255, 230, 235) or Core14.RED_GLOW, BorderSizePixel = 0, ZIndex = 2 }, loadRoot) Core14.round(sp, 999) table.insert(sparks, { frame = sp, x = math.random(5, 95) / 100, y = math.random(10, 90) / 100, spd = 0.35 + (spIdx % 5) * 0.14, phase = spIdx * 0.7 }) end
 	_G.AuraHubV8_LoadParts1 = { loadGui = loadGui, loadRoot = loadRoot, loadOrbitRing1 = loadOrbitRing1, loadOrbitRing2 = loadOrbitRing2, loadOrbitRing3 = loadOrbitRing3, reactorTicks = reactorTicks, sparks = sparks }
 end
--- // AURA HUB • V8 - PART 15/26
+-- // AURA HUB • V8 - PART 15/25
 do
 	local Core15 = _G.AuraHubV8Core local L1 = _G.AuraHubV8_LoadParts1 local loadRoot = L1.loadRoot
 	local leftCol = Core15.make("Frame", { Size = UDim2.fromScale(0.55, 0.84), Position = UDim2.fromScale(0.04, 0.08), BackgroundTransparency = 1, ZIndex = 3 }, loadRoot)
@@ -696,7 +719,7 @@ do
 	local telemetryLbl = Core15.make("TextLabel", { Size = UDim2.fromScale(0.34, 0.045), Position = UDim2.new(0.78, 0, 0.74, 0), AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Text = "MANGEKYO: 0%", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = Color3.fromRGB(250, 244, 247), ZIndex = 11 }, loadRoot)
 	_G.AuraHubV8_LoadParts2 = { statusSubLbl = statusSubLbl, pctLbl = pctLbl, loadFill = loadFill, loadEqBars = loadEqBars, scannerBar = scannerBar, mangekyoSpin = mangekyoSpin, topLid = topLid, botLid = botLid, telemetryLbl = telemetryLbl }
 end
--- // AURA HUB • V8 - PART 16/26
+-- // AURA HUB • V8 - PART 16/25
 do
 	local Core16 = _G.AuraHubV8Core local L1 = _G.AuraHubV8_LoadParts1 local L2 = _G.AuraHubV8_LoadParts2
 	local Tw16 = game:GetService("TweenService") local Run16 = game:GetService("RunService")
@@ -722,7 +745,7 @@ do
 	task.wait(0.1)
 	pcall(function() L1.loadGui:Destroy() end)
 end
--- // AURA HUB • V8 - PART 17/26
+-- // AURA HUB • V8 - PART 17/25
 do
 	local Core17 = _G.AuraHubV8Core local Run17 = game:GetService("RunService")
 	local screenGui = Core17.make("ScreenGui", { Name = "AuraHubUI", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 999999, Enabled = true }, Core17.parentGui)
@@ -744,7 +767,7 @@ do
 	task.spawn(function() local step = 1 while screenGui and screenGui.Parent and mainFrame and mainFrame.Parent do if mainFrame.Visible and codeBgHolder.Visible then local lines = {} for i = 0, 26 do table.insert(lines, string.format("0x%03X  %s", (step + i) * 4, CODE_SNIPPETS[((step + i - 1) % #CODE_SNIPPETS) + 1])) end codeLinesLbl.Text = table.concat(lines, "\n") codeLinesLbl.Position = UDim2.fromOffset(9, -((os.clock() * 6) % 24)) step += 1 end task.wait(0.36) end end)
 	_G.AuraHubV8_MainUI = { screenGui = screenGui, toggleGui = toggleGui, openUiBtn = openUiBtn, mainFrame = mainFrame, codeBgHolder = codeBgHolder }
 end
--- // AURA HUB • V8 - PART 18/26
+-- // AURA HUB • V8 - PART 18/25
 do
 	local Core18 = _G.AuraHubV8Core local UI18 = _G.AuraHubV8_MainUI local mainFrame = UI18.mainFrame
 	local header = Core18.makeCtrl("Frame", { Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = Core18.BG_PANEL, BorderSizePixel = 0, ZIndex = 12 }, mainFrame)
@@ -762,7 +785,7 @@ do
 	for k, b in pairs(tabBtns) do Core18.onTap(b, function() for pk, p in pairs(tabPages) do local a = (pk == k) p.Visible = a if tabBtns[pk] then tabBtns[pk].BackgroundColor3 = a and Core18.TAB_BG_DARK_ACTIVE or Core18.TAB_BG_DARK tabBtns[pk].TextColor3 = a and Core18.TEXT_LIGHT or Core18.TEXT_MUTED end end end) end
 	UI18.closeBtn = closeBtn UI18.tabPages = tabPages
 end
--- // AURA HUB • V8 - PART 19/26
+-- // AURA HUB • V8 - PART 19/25
 do
 	local Core19 = _G.AuraHubV8Core local St19 = _G.AuraHubV8_States
 	local Ws19 = game:GetService("Workspace") local lp19 = game:GetService("Players").LocalPlayer
@@ -789,6 +812,7 @@ do
 			local rootPart, hum = lp19.Character and lp19.Character:FindFirstChild("HumanoidRootPart"), lp19.Character and lp19.Character:FindFirstChildOfClass("Humanoid")
 			_G.AuraHubV8_FlyPos = head and (head.Position + Vector3.new(0, 3.2, 0)) or Vector3.new(0, 15, 0)
 			_G.AuraHubV8_FlyRootCF = rootPart and rootPart.CFrame or nil
+			_G.AuraHubV8_FlyVel = Vector3.zero
 			if _G.AuraHubV8_TouchCam then _G.AuraHubV8_TouchCam.cam.yaw = 0 _G.AuraHubV8_TouchCam.cam.pitch = 0.28 _G.AuraHubV8_TouchCam.cam.distance = 18 _G.AuraHubV8_TouchCam.reset() end
 			if hum then St19.lockCharacterForFly(hum) end
 			_G.AuraHubV8_FlyActive = true flyScopeGui.Enabled = true
@@ -796,7 +820,7 @@ do
 	end
 	_G.AuraHubV8_FlyToggleFn = toggleUfoFlyMode
 end
--- // AURA HUB • V8 - PART 20/26
+-- // AURA HUB • V8 - PART 20/25
 do
 	local Core20 = _G.AuraHubV8Core local toggleUfoFlyMode = _G.AuraHubV8_FlyToggleFn
 	local railgunGui = Core20.make("ScreenGui", { Name = "AuraHubRailgunMiniUI", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 1000006, Enabled = false }, Core20.parentGui)
@@ -815,7 +839,7 @@ do
 	local blFlyBtn = Core20.makeCtrl("TextButton", { Size = UDim2.new(1, -16, 0, 32), Position = UDim2.fromOffset(8, 146), BackgroundColor3 = Core20.BG_INPUT, Text = "UFO FLY: OFF", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Core20.TEXT_MUTED, BorderSizePixel = 0, ZIndex = 62 }, blPanel) Core20.round(blFlyBtn, 7)
 	_G.AuraHubV8_MiniPads = { railgunGui = railgunGui, blasterGui = blasterGui, toggleUfoFlyMode = toggleUfoFlyMode, shootOnceBtn = shootOnceBtn, autoShootBtn = autoShootBtn, clickShootBtn = clickShootBtn, ufoFlyBtn = ufoFlyBtn, blShootBtn = blShootBtn, blAutoBtn = blAutoBtn, blClickBtn = blClickBtn, blFlyBtn = blFlyBtn }
 end
--- // AURA HUB • V8 - PART 21/26
+-- // AURA HUB • V8 - PART 21/25
 do
 	local Core21 = _G.AuraHubV8Core local St21 = _G.AuraHubV8_States local Wp21 = _G.AuraHubV8_Weapons local Mp21 = _G.AuraHubV8_MiniPads
 	local Run21 = game:GetService("RunService") local Uis21 = game:GetService("UserInputService") local Ws21 = game:GetService("Workspace") local lp21 = game:GetService("Players").LocalPlayer
@@ -835,7 +859,7 @@ do
 	local function syncMiniPads() local fOn = _G.AuraHubV8_FlyActive Mp21.autoShootBtn.Text = St21.ufoState.autoShoot and "AUTO SHOOT: ON" or "AUTO SHOOT: OFF" Mp21.autoShootBtn.BackgroundColor3 = St21.ufoState.autoShoot and Core21.GREEN_DARK or Core21.BG_INPUT Mp21.clickShootBtn.Text = St21.ufoState.clickShoot and "CLICK SHOOT: ON" or "CLICK SHOOT: OFF" Mp21.clickShootBtn.BackgroundColor3 = St21.ufoState.clickShoot and Core21.GREEN_DARK or Core21.BG_INPUT Mp21.ufoFlyBtn.Text = fOn and "UFO FLY: ON" or "UFO FLY: OFF" Mp21.ufoFlyBtn.BackgroundColor3 = fOn and Core21.GREEN_DARK or Core21.BG_INPUT Mp21.blAutoBtn.Text = St21.ufoState.blasterAutoShoot and "AUTO SHOOT: ON" or "AUTO SHOOT: OFF" Mp21.blAutoBtn.BackgroundColor3 = St21.ufoState.blasterAutoShoot and Core21.GREEN_DARK or Core21.BG_INPUT Mp21.blClickBtn.Text = St21.ufoState.blasterClickShoot and "CLICK SHOOT: ON" or "CLICK SHOOT: OFF" Mp21.blClickBtn.BackgroundColor3 = St21.ufoState.blasterClickShoot and Core21.GREEN_DARK or Core21.BG_INPUT Mp21.blFlyBtn.Text = fOn and "UFO FLY: ON" or "UFO FLY: OFF" Mp21.blFlyBtn.BackgroundColor3 = fOn and Core21.GREEN_DARK or Core21.BG_INPUT syncUfoPreviewUi() end
 	local blasterClickCount = 0
 	Core21.onTap(Mp21.shootOnceBtn, function() Wp21.triggerRailgunShot() end) Core21.onTap(Mp21.autoShootBtn, function() St21.ufoState.autoShoot = not St21.ufoState.autoShoot syncMiniPads() end) Core21.onTap(Mp21.clickShootBtn, function() St21.ufoState.clickShoot = not St21.ufoState.clickShoot syncMiniPads() end) Core21.onTap(Mp21.ufoFlyBtn, function() Mp21.toggleUfoFlyMode() syncMiniPads() end)
-	Core21.onTap(Mp21.blShootBtn, function() Wp21.triggerRailBlasterShot("BALL") end) Core21.onTap(Mp21.blAutoBtn, function() St21.ufoState.blasterAutoShoot = not St21.ufoState.blasterAutoShoot syncMiniPads() end) Core21.onTap(Mp21.blClickBtn, function() St21.ufoState.blasterClickShoot = not St21.ufoState.blasterClickShoot blasterClickCount = 0 syncMiniPads() end) Core21.onTap(Mp21.blFlyBtn, function() Mp21.toggleUfoFlyMode() syncMiniPads() end)
+	Core21.onTap(Mp21.blShootBtn, function() Wp21.triggerRailBlasterShot("BALL") end) Core21.onTap(Mp21.blAutoBtn, function() St21.ufoState.blasterAutoShoot = not St21.ufoState.blasterAutoShoot if St21.ufoState.blasterAutoShoot then Wp21.triggerRailBlasterShot("BEAM") end syncMiniPads() end) Core21.onTap(Mp21.blClickBtn, function() St21.ufoState.blasterClickShoot = not St21.ufoState.blasterClickShoot blasterClickCount = 0 syncMiniPads() end) Core21.onTap(Mp21.blFlyBtn, function() Mp21.toggleUfoFlyMode() syncMiniPads() end)
 	Core21.onTap(prevFlyBtn, function() if _G.AuraHubV8_PreviewActive then Mp21.toggleUfoFlyMode() syncMiniPads() end end) Core21.onTap(prevSpinBtn, function() if _G.AuraHubV8_PreviewActive then St21.ufoState.spinAroundHead = not St21.ufoState.spinAroundHead syncUfoPreviewUi() end end)
 	Core21.onTap(prevSpdMinus, function() St21.ufoState.speed = Core21.clampRange(St21.ufoState.speed - 1, 2, 15, 5) syncUfoPreviewUi() end) Core21.onTap(prevSpdPlus, function() St21.ufoState.speed = Core21.clampRange(St21.ufoState.speed + 1, 2, 15, 5) syncUfoPreviewUi() end)
 	Core21.onTap(prevHgtMinus, function() St21.ufoState.height = Core21.clampRange(St21.ufoState.height - 1, 2, 15, 5) syncUfoPreviewUi() end) Core21.onTap(prevHgtPlus, function() St21.ufoState.height = Core21.clampRange(St21.ufoState.height + 1, 2, 15, 5) syncUfoPreviewUi() end)
@@ -856,7 +880,7 @@ do
 	end)
 	_G.AuraHubV8_PreviewPad = { gui = ufoPreviewGui, syncUfoPreviewUi = syncUfoPreviewUi, syncMiniPads = syncMiniPads }
 end
--- // AURA HUB • V8 - PART 22/26
+-- // AURA HUB • V8 - PART 22/25
 do
 	local Core22 = _G.AuraHubV8Core local St22 = _G.AuraHubV8_States local Ru22 = _G.AuraHubV8_RigUtils local Pv22 = _G.AuraHubV8_PreviewPad
 	local Run22 = game:GetService("RunService") local Uis22 = game:GetService("UserInputService") local Ws22 = game:GetService("Workspace") local lp22 = game:GetService("Players").LocalPlayer
@@ -872,7 +896,7 @@ do
 	local function stopFreeView()
 		_G.AuraHubV8_FreeViewActive = false
 		if fvRC then pcall(function() fvRC:Disconnect() end) fvRC = nil end if fvIC then pcall(function() fvIC:Disconnect() end) fvIC = nil end
-		if lp22.Character then local hum = lp22.Character:FindFirstChildOfClass("Humanoid") if hum then pcall(function() hum.WalkSpeed = (fvWS ~= nil) and fvWS or 16 end) if hum.UseJumpPower then if fvJP ~= nil then pcall(function() hum.JumpPower = fvJP end) end else if fvJH ~= nil then pcall(function() hum.JumpHeight = fvJH end) end end end end
+		if lp22.Character then local hum = lp22.Character:FindFirstChildOfClass("Humanoid") if hum then pcall(function() hum.WalkSpeed = (fvWS ~= nil) and fvWS or 16 end) if hum.UseJumpPower then if fvJP ~= nil then pcall(function() hum.JumpPower = fvJP end) end else if fvJH ~= nil then pcall(function() hum.JumpHeight = fvJH end) end end end
 		fvWS, fvJP, fvJH, fvCF = nil, nil, nil, nil
 		if not _G.AuraHubV8_FlyActive then local cam = Ws22.CurrentCamera if cam then cam.CameraType = Enum.CameraType.Custom local hum = lp22.Character and lp22.Character:FindFirstChildOfClass("Humanoid") if hum then cam.CameraSubject = hum end end end
 		if _G.AuraHubV8_SyncFreeView then _G.AuraHubV8_SyncFreeView() end
@@ -892,7 +916,7 @@ do
 	_G.AuraHubV8_StopFreeView = stopFreeView _G.AuraHubV8_StartFreeView = startFreeView _G.AuraHubV8_StopPreview = stopPreview _G.AuraHubV8_StartPreview = startPreview _G.AuraHubV8_SetUfo = setUfoEn
 	lp22.CharacterAdded:Connect(function() St22.stopUfoFly() stopPreview() stopFreeView() Ru22.destroyAuraRig() Ru22.destroyCrownRig() Ru22.destroyUfoRig() task.wait(0.35) if St22.auraState.enabled and not Core22.getAntiLag() then Ru22.buildPulsarRig() end if St22.auraState.crownEnabled and not Core22.getAntiLag() then Ru22.buildCrownRig() end if St22.ufoState.enabled and not Core22.getAntiLag() then Ru22.buildDetailedUfoRig() end end)
 end
--- // AURA HUB • V8 - PART 23/26
+-- // AURA HUB • V8 - PART 23/25
 do
 	local Core23 = _G.AuraHubV8Core local St23 = _G.AuraHubV8_States local Ru23 = _G.AuraHubV8_RigUtils local UI23 = _G.AuraHubV8_MainUI
 	local function makeStepperCard(parent, yPos, titleText, subText, minVal, maxVal, getVal, setVal)
@@ -912,7 +936,7 @@ do
 	local cCard = Core23.makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, 344), BackgroundColor3 = Core23.BG_PANEL, BorderSizePixel = 0 }, auraPage) Core23.round(cCard, 8) Core23.make("TextLabel", { Size = UDim2.new(0.62, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "👑 GLOWING ROYAL CROWN", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(255, 224, 115), ZIndex = 10 }, cCard) local cBtn = Core23.makeCtrl("TextButton", { Size = UDim2.new(0.32, 0, 0, 28), Position = UDim2.new(0.65, 0, 0.5, -14), BackgroundColor3 = Core23.BG_INPUT, Text = "OFF", Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Core23.TEXT_MUTED, BorderSizePixel = 0 }, cCard) Core23.round(cBtn, 7) Core23.onTap(cBtn, function() St23.auraState.crownEnabled = not St23.auraState.crownEnabled if St23.auraState.crownEnabled and not Core23.getAntiLag() then Ru23.buildCrownRig() else Ru23.destroyCrownRig() end cBtn.Text = St23.auraState.crownEnabled and "ON" or "OFF" cBtn.BackgroundColor3 = St23.auraState.crownEnabled and Core23.GREEN_DARK or Core23.BG_INPUT cBtn.TextColor3 = St23.auraState.crownEnabled and Core23.TEXT_LIGHT or Core23.TEXT_MUTED end)
 	makeStepperCard(auraPage, 394, "CROWN SPEED", "Range: 2 - 15", 2, 15, function() return St23.auraState.crownSpeed end, function(v) St23.auraState.crownSpeed = v end) makeStepperCard(auraPage, 452, "CROWN SIZE", "Range: 2 - 15", 2, 15, function() return St23.auraState.crownSize end, function(v) St23.auraState.crownSize = v end) makeStepperCard(auraPage, 510, "CROWN HEIGHT", "Range: 2 - 15", 2, 15, function() return St23.auraState.crownHeight end, function(v) St23.auraState.crownHeight = v end)
 end
--- // AURA HUB • V8 - PART 24/26
+-- // AURA HUB • V8 - PART 24/25
 do
 	local Core24 = _G.AuraHubV8Core local St24 = _G.AuraHubV8_States local Ru24 = _G.AuraHubV8_RigUtils local UI24 = _G.AuraHubV8_MainUI local Pv24 = _G.AuraHubV8_PreviewPad local Mp24 = _G.AuraHubV8_MiniPads local makeStepperCard = _G.AuraHubV8_MakeStepper
 	local spPage = UI24.tabPages["SPECIAL AURA"] local isOwn = Core24.isSpecialAuraOwner() local yBase = isOwn and 6 or 68
@@ -926,9 +950,10 @@ do
 	local bCard = Core24.makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, yBase + 324), BackgroundColor3 = Core24.BG_PANEL, BorderSizePixel = 0 }, spPage) Core24.round(bCard, 8) Core24.make("TextLabel", { Size = UDim2.new(0.60, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "💥 RAIL BLASTER", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(95, 225, 255), ZIndex = 10 }, bCard) local bBtn = Core24.makeCtrl("TextButton", { Size = UDim2.new(0.34, 0, 0, 28), Position = UDim2.new(0.63, 0, 0.5, -14), BackgroundColor3 = Core24.BG_INPUT, Text = "OFF", Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Core24.TEXT_MUTED, BorderSizePixel = 0 }, bCard) Core24.round(bBtn, 7) Core24.onTap(bBtn, function() if not Core24.isSpecialAuraOwner() then return end St24.ufoState.blasterEnabled = not St24.ufoState.blasterEnabled if St24.ufoState.blasterEnabled and not St24.ufoState.enabled then _G.AuraHubV8_SetUfo(true) syncU() end Mp24.blasterGui.Enabled = St24.ufoState.blasterEnabled if not St24.ufoState.blasterEnabled then St24.ufoState.blasterAutoShoot = false St24.ufoState.blasterClickShoot = false Pv24.syncMiniPads() Ru24.clearBlasterProjectiles() end bBtn.Text = St24.ufoState.blasterEnabled and "ON" or "OFF" bBtn.BackgroundColor3 = St24.ufoState.blasterEnabled and Core24.GREEN_DARK or Core24.BG_INPUT bBtn.TextColor3 = St24.ufoState.blasterEnabled and Core24.TEXT_LIGHT or Core24.TEXT_MUTED end)
 	local pCard = Core24.makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 44), Position = UDim2.fromOffset(6, yBase + 374), BackgroundColor3 = Core24.BG_PANEL, BorderSizePixel = 0 }, spPage) Core24.round(pCard, 8) Core24.make("TextLabel", { Size = UDim2.new(0.56, -10, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1, Text = "👁️ UFO PREVIEW (2 MIN)", TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Color3.fromRGB(125, 235, 255), ZIndex = 10 }, pCard) local pBtn = Core24.makeCtrl("TextButton", { Size = UDim2.new(0.38, 0, 0, 28), Position = UDim2.new(0.59, 0, 0.5, -14), BackgroundColor3 = Color3.fromRGB(18, 92, 165), Text = "PREVIEW", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Core24.TEXT_LIGHT, BorderSizePixel = 0 }, pCard) Core24.round(pBtn, 7) Core24.onTap(pBtn, function() if _G.AuraHubV8_PreviewActive then _G.AuraHubV8_StopPreview() else _G.AuraHubV8_StartPreview() end syncU() Pv24.syncMiniPads() end)
 end
--- // AURA HUB • V8 - PART 25/26
+-- // AURA HUB • V8 - PART 25/25
 do
-	local Core25 = _G.AuraHubV8Core local St25 = _G.AuraHubV8_States local Ru25 = _G.AuraHubV8_RigUtils local UI25 = _G.AuraHubV8_MainUI local lp25 = game:GetService("Players").LocalPlayer
+	local Core25 = _G.AuraHubV8Core local St25 = _G.AuraHubV8_States local Ru25 = _G.AuraHubV8_RigUtils local UI25 = _G.AuraHubV8_MainUI local Pv25 = _G.AuraHubV8_PreviewPad local Mp25 = _G.AuraHubV8_MiniPads
+	local Players25 = game:GetService("Players") local lp25 = Players25.LocalPlayer
 	local settingPage = UI25.tabPages["SETTING"] local uiScaleInst = UI25.mainFrame:FindFirstChildOfClass("UIScale") or Instance.new("UIScale") uiScaleInst.Scale = 1 uiScaleInst.Parent = UI25.mainFrame
 	local profileSection = Core25.makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 88), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = Core25.BG_PANEL, BorderSizePixel = 0 }, settingPage) Core25.round(profileSection, 9)
 	local avatarWrap = Core25.makeCtrl("Frame", { Size = UDim2.fromOffset(64, 64), Position = UDim2.new(0, 12, 0.5, -32), BackgroundColor3 = Core25.BG_INPUT, BorderSizePixel = 0, ZIndex = 10 }, profileSection) Core25.round(avatarWrap, 999)
@@ -948,28 +973,24 @@ do
 	local freeViewBtn = Core25.makeCtrl("TextButton", { Size = UDim2.new(1, -12, 0, 32), Position = UDim2.fromOffset(6, 290), BackgroundColor3 = Core25.BG_INPUT, Text = "FREE VIEW (LOCK CHAR): OFF", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Core25.TEXT_MUTED, BorderSizePixel = 0 }, settingPage) Core25.round(freeViewBtn, 7)
 	_G.AuraHubV8_SyncFreeView = function() if not freeViewBtn or not freeViewBtn.Parent then return end local fv = _G.AuraHubV8_FreeViewActive freeViewBtn.Text = fv and "FREE VIEW (LOCK CHAR): ON" or "FREE VIEW (LOCK CHAR): OFF" freeViewBtn.BackgroundColor3 = fv and Core25.GREEN_DARK or Core25.BG_INPUT freeViewBtn.TextColor3 = fv and Core25.TEXT_LIGHT or Core25.TEXT_MUTED end
 	Core25.onTap(freeViewBtn, function() if _G.AuraHubV8_FreeViewActive then if _G.AuraHubV8_StopFreeView then _G.AuraHubV8_StopFreeView() end else if _G.AuraHubV8_StartFreeView then _G.AuraHubV8_StartFreeView() end end end)
-end
--- // AURA HUB • V8 - PART 26/26
-do
-	local Core26 = _G.AuraHubV8Core local St26 = _G.AuraHubV8_States local Ru26 = _G.AuraHubV8_RigUtils local UI26 = _G.AuraHubV8_MainUI local Pv26 = _G.AuraHubV8_PreviewPad local Mp26 = _G.AuraHubV8_MiniPads
-	local Players26 = game:GetService("Players") local lp26 = Players26.LocalPlayer
-	local creditPage = UI26.tabPages["CREDIT"] local cardH = 278
-	local profileCard = Core26.makeCtrl("Frame", { Size = UDim2.new(0.48, -8, 0, cardH), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = Core26.BG_PANEL, BorderSizePixel = 0, ZIndex = 10 }, creditPage) Core26.round(profileCard, 10)
-	local creditAvatarWrap = Core26.makeCtrl("Frame", { Size = UDim2.fromOffset(72, 72), Position = UDim2.new(0.5, -36, 0, 14), BackgroundColor3 = Core26.BG_INPUT, BorderSizePixel = 0, ZIndex = 12 }, profileCard) Core26.round(creditAvatarWrap, 999)
-	local creditAvatarImg = Core26.make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(lp26.UserId) .. "&w=150&h=150", ScaleType = Enum.ScaleType.Crop, ZIndex = 13 }, creditAvatarWrap) Core26.round(creditAvatarImg, 999)
-	local creatorIdText = tostring(lp26.UserId)
-	task.spawn(function() local okId, uid = pcall(function() return Players26:GetUserIdFromNameAsync(Core26.CREATOR_ROBLOX) end) if okId and uid then creatorIdText = tostring(uid) local okT, url = pcall(function() return Players26:GetUserThumbnailAsync(uid, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150) end) if okT and url and creditAvatarImg and creditAvatarImg.Parent then creditAvatarImg.Image = url end end end)
-	Core26.make("TextLabel", { Size = UDim2.new(1, -12, 0, 20), Position = UDim2.fromOffset(6, 94), BackgroundTransparency = 1, Text = "@" .. Core26.CREATOR_ROBLOX, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Core26.TEXT_LIGHT, ZIndex = 13 }, profileCard)
-	Core26.make("TextLabel", { Size = UDim2.new(1, -12, 0, 18), Position = UDim2.fromOffset(6, 116), BackgroundTransparency = 1, Text = "OWNER👑", Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(255, 215, 95), ZIndex = 13 }, profileCard)
-	local copyIdBtn = Core26.makeCtrl("TextButton", { Size = UDim2.fromOffset(92, 28), Position = UDim2.new(0.5, -46, 0, 144), BackgroundColor3 = Core26.BG_INPUT, Text = "Copy ID", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Core26.TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 13 }, profileCard) Core26.round(copyIdBtn, 6)
-	Core26.onTap(copyIdBtn, function() if typeof(setclipboard) == "function" then pcall(setclipboard, creatorIdText) copyIdBtn.Text = "Copied!" task.wait(1) if copyIdBtn and copyIdBtn.Parent then copyIdBtn.Text = "Copy ID" end end end)
-	Core26.make("TextLabel", { Size = UDim2.new(1, -12, 0, 18), Position = UDim2.new(0, 6, 1, -26), BackgroundTransparency = 1, Text = "made by hamza", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = Core26.TEXT_MUTED, ZIndex = 13 }, profileCard)
-	local contactCard = Core26.makeCtrl("Frame", { Size = UDim2.new(0.52, -8, 0, cardH), Position = UDim2.new(0.48, 2, 0, 6), BackgroundColor3 = Core26.BG_PANEL, BorderSizePixel = 0, ZIndex = 10 }, creditPage) Core26.round(contactCard, 10)
-	Core26.make("TextLabel", { Size = UDim2.new(1, -12, 0, 16), Position = UDim2.fromOffset(6, 6), BackgroundTransparency = 1, Text = "CONTACT", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Core26.GREEN_LIGHT, ZIndex = 13 }, contactCard)
-	local function mkRow(yP, tTxt, vTxt) local row = Core26.makeCtrl("TextButton", { Size = UDim2.new(1, -14, 0, 56), Position = UDim2.fromOffset(7, yP), BackgroundColor3 = Core26.BG_INPUT, Text = "", BorderSizePixel = 0, ZIndex = 12 }, contactCard) Core26.round(row, 7) Core26.make("TextLabel", { Size = UDim2.new(1, -10, 0, 15), Position = UDim2.fromOffset(6, 5), BackgroundTransparency = 1, Text = tTxt, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = Core26.TEXT_MUTED, ZIndex = 13 }, row) local vL = Core26.make("TextLabel", { Size = UDim2.new(1, -10, 0, 24), Position = UDim2.fromOffset(6, 24), BackgroundTransparency = 1, Text = vTxt, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Core26.TEXT_LIGHT, ZIndex = 13 }, row) Core26.onTap(row, function() if typeof(setclipboard) == "function" then pcall(setclipboard, vTxt) vL.Text = "Copied!" task.wait(0.9) if vL and vL.Parent then vL.Text = vTxt end end end) end
-	mkRow(28, "ROBLOX", Core26.CREATOR_ROBLOX) mkRow(92, "INSTAGRAM", "@" .. Core26.CREATOR_INSTA) mkRow(156, "DISCORD", Core26.CREATOR_DISCORD)
+
+	local creditPage = UI25.tabPages["CREDIT"] local cardH = 278
+	local profileCard = Core25.makeCtrl("Frame", { Size = UDim2.new(0.48, -8, 0, cardH), Position = UDim2.fromOffset(6, 6), BackgroundColor3 = Core25.BG_PANEL, BorderSizePixel = 0, ZIndex = 10 }, creditPage) Core25.round(profileCard, 10)
+	local creditAvatarWrap = Core25.makeCtrl("Frame", { Size = UDim2.fromOffset(72, 72), Position = UDim2.new(0.5, -36, 0, 14), BackgroundColor3 = Core25.BG_INPUT, BorderSizePixel = 0, ZIndex = 12 }, profileCard) Core25.round(creditAvatarWrap, 999)
+	local creditAvatarImg = Core25.make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = "rbxthumb://type=AvatarHeadShot&id=" .. tostring(lp25.UserId) .. "&w=150&h=150", ScaleType = Enum.ScaleType.Crop, ZIndex = 13 }, creditAvatarWrap) Core25.round(creditAvatarImg, 999)
+	local creatorIdText = tostring(lp25.UserId)
+	task.spawn(function() local okId, uid = pcall(function() return Players25:GetUserIdFromNameAsync(Core25.CREATOR_ROBLOX) end) if okId and uid then creatorIdText = tostring(uid) local okT, url = pcall(function() return Players25:GetUserThumbnailAsync(uid, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size150x150) end) if okT and url and creditAvatarImg and creditAvatarImg.Parent then creditAvatarImg.Image = url end end end)
+	Core25.make("TextLabel", { Size = UDim2.new(1, -12, 0, 20), Position = UDim2.fromOffset(6, 94), BackgroundTransparency = 1, Text = "@" .. Core25.CREATOR_ROBLOX, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Core25.TEXT_LIGHT, ZIndex = 13 }, profileCard)
+	Core25.make("TextLabel", { Size = UDim2.new(1, -12, 0, 18), Position = UDim2.fromOffset(6, 116), BackgroundTransparency = 1, Text = "OWNER👑", Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(255, 215, 95), ZIndex = 13 }, profileCard)
+	local copyIdBtn = Core25.makeCtrl("TextButton", { Size = UDim2.fromOffset(92, 28), Position = UDim2.new(0.5, -46, 0, 144), BackgroundColor3 = Core25.BG_INPUT, Text = "Copy ID", Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Core25.TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 13 }, profileCard) Core25.round(copyIdBtn, 6)
+	Core25.onTap(copyIdBtn, function() if typeof(setclipboard) == "function" then pcall(setclipboard, creatorIdText) copyIdBtn.Text = "Copied!" task.wait(1) if copyIdBtn and copyIdBtn.Parent then copyIdBtn.Text = "Copy ID" end end end)
+	Core25.make("TextLabel", { Size = UDim2.new(1, -12, 0, 18), Position = UDim2.new(0, 6, 1, -26), BackgroundTransparency = 1, Text = "made by hamza", Font = Enum.Font.GothamBold, TextSize = 10, TextColor3 = Core25.TEXT_MUTED, ZIndex = 13 }, profileCard)
+	local contactCard = Core25.makeCtrl("Frame", { Size = UDim2.new(0.52, -8, 0, cardH), Position = UDim2.new(0.48, 2, 0, 6), BackgroundColor3 = Core25.BG_PANEL, BorderSizePixel = 0, ZIndex = 10 }, creditPage) Core25.round(contactCard, 10)
+	Core25.make("TextLabel", { Size = UDim2.new(1, -12, 0, 16), Position = UDim2.fromOffset(6, 6), BackgroundTransparency = 1, Text = "CONTACT", Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = Core25.GREEN_LIGHT, ZIndex = 13 }, contactCard)
+	local function mkRow(yP, tTxt, vTxt) local row = Core25.makeCtrl("TextButton", { Size = UDim2.new(1, -14, 0, 56), Position = UDim2.fromOffset(7, yP), BackgroundColor3 = Core25.BG_INPUT, Text = "", BorderSizePixel = 0, ZIndex = 12 }, contactCard) Core25.round(row, 7) Core25.make("TextLabel", { Size = UDim2.new(1, -10, 0, 15), Position = UDim2.fromOffset(6, 5), BackgroundTransparency = 1, Text = tTxt, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = Core25.TEXT_MUTED, ZIndex = 13 }, row) local vL = Core25.make("TextLabel", { Size = UDim2.new(1, -10, 0, 24), Position = UDim2.fromOffset(6, 24), BackgroundTransparency = 1, Text = vTxt, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Core25.TEXT_LIGHT, ZIndex = 13 }, row) Core25.onTap(row, function() if typeof(setclipboard) == "function" then pcall(setclipboard, vTxt) vL.Text = "Copied!" task.wait(0.9) if vL and vL.Parent then vL.Text = vTxt end end end) end
+	mkRow(28, "ROBLOX", Core25.CREATOR_ROBLOX) mkRow(92, "INSTAGRAM", "@" .. Core25.CREATOR_INSTA) mkRow(156, "DISCORD", Core25.CREATOR_DISCORD)
 	local uiVisible = true
-	local function setUiVisible(vis) uiVisible = not not vis UI26.mainFrame.Visible = uiVisible if UI26.openUiBtn and UI26.openUiBtn.Parent then UI26.openUiBtn.Text = uiVisible and "CLOSE UI" or "OPEN UI" UI26.openUiBtn.BackgroundColor3 = uiVisible and Core26.BG_DARK or Core26.GREEN_DARK end end
-	Core26.onTap(UI26.openUiBtn, function() setUiVisible(not uiVisible) end) Core26.onTap(UI26.closeBtn, function() setUiVisible(false) end)
-	UI26.screenGui.AncestryChanged:Connect(function(_, parent) if not parent then St26.stopUfoFly() if _G.AuraHubV8_StopPreview then _G.AuraHubV8_StopPreview() end if _G.AuraHubV8_StopFreeView then _G.AuraHubV8_StopFreeView() end Ru26.destroyAuraRig() Ru26.destroyCrownRig() Ru26.destroyUfoRig() Core26.removeOverheadBanner() local aF, cF, uF = Ru26.getFolders() for _, f in ipairs({ aF, cF, uF }) do if f and f.Parent then pcall(function() f:Destroy() end) end end for _, g in ipairs({ UI26.toggleGui, Mp26.railgunGui, Mp26.blasterGui, Pv26.gui, _G.AuraHubV8_ScopeGui }) do if g and g.Parent then pcall(function() g:Destroy() end) end end end end)
+	local function setUiVisible(vis) uiVisible = not not vis UI25.mainFrame.Visible = uiVisible if UI25.openUiBtn and UI25.openUiBtn.Parent then UI25.openUiBtn.Text = uiVisible and "CLOSE UI" or "OPEN UI" UI25.openUiBtn.BackgroundColor3 = uiVisible and Core25.BG_DARK or Core25.GREEN_DARK end end
+	Core25.onTap(UI25.openUiBtn, function() setUiVisible(not uiVisible) end) Core25.onTap(UI25.closeBtn, function() setUiVisible(false) end)
+	UI25.screenGui.AncestryChanged:Connect(function(_, parent) if not parent then St25.stopUfoFly() if _G.AuraHubV8_StopPreview then _G.AuraHubV8_StopPreview() end if _G.AuraHubV8_StopFreeView then _G.AuraHubV8_StopFreeView() end Ru25.destroyAuraRig() Ru25.destroyCrownRig() Ru25.destroyUfoRig() Core25.removeOverheadBanner() local aF, cF, uF = Ru25.getFolders() for _, f in ipairs({ aF, cF, uF }) do if f and f.Parent then pcall(function() f:Destroy() end) end end for _, g in ipairs({ UI25.toggleGui, Mp25.railgunGui, Mp25.blasterGui, Pv25.gui, _G.AuraHubV8_ScopeGui }) do if g and g.Parent then pcall(function() g:Destroy() end) end end end end)
 end
